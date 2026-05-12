@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F2DD00">
+    <title>BS TEAM - Команда профессионалов | BUBLDINGS STORE</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .project-page {
+            padding: 40px 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #F2DD00;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #F2DD00;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #F2DD00;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .content-block {
+            background: #fff;
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 2px solid #f0f0f0;
+        }
+
+        .content-block h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .content-block h2 i {
+            color: #F2DD00;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(242, 221, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: #F2DD00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .service-icon i {
+            font-size: 30px;
+            color: #000;
+        }
+
+        .service-card h4 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>...</header>
+
+    <main class="container project-page">
+        <div class="hero-section">
+            <h1>BS TEAM</h1>
+            <p>Профессиональная команда строителей и проектировщиков</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Специалистов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Построенных объектов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Довольных клиентов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10 лет</div>
+                <div class="stat-label">На рынке</div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2><i class="fas fa-users"></i> Кто мы</h2>
+            <p>BS TEAM — это объединение лучших специалистов в сфере строительства, дизайна и проектирования. Наша
+                команда состоит из архитекторов, инженеров, дизайнеров и прорабов, готовых реализовать проекты любой
+                сложности.</p>
+        </div>
+
+        <div class="content-block">
+            <h2><i class="fas fa-tools"></i> Услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <h4>Проектирование</h4>
+                    <p>Создание архитектурных планов</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hard-hat"></i></div>
+                    <h4>Строительство</h4>
+                    <p>Полный цикл работ</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                    <h4>Отделка</h4>
+                    <p>Внутренние и внешние работы</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <h4>Ремонт</h4>
+                    <p>Косметический и капитальный</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tree"></i></div>
+                    <h4>Ландшафт</h4>
+                    <p>Обустройство территории</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chalkboard-user"></i></div>
+                    <h4>Консультации</h4>
+                    <p>Помощь в выборе решений</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-block"
+            style="background: linear-gradient(135deg, #F2DD00, #e6ce00); border-radius: 24px; padding: 40px; text-align: center;">
+            <h3>Нужна профессиональная команда?</h3>
+            <a href="contacts.html" class="cta-btn"
+                style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; background: #000; border-radius: 50px; text-decoration: none; color: #fff; font-weight: 600;">Заказать
+                консультацию →</a>
+        </div>
+    </main>
+
+    <footer>...</footer>
+    <script>// стандартные скрипты</script>
+</body>
+
+</html>

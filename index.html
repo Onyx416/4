@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F2DD00">
+    <title>BUBLDINGS STORE</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+            background-color: #f5f5f5;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .brand-logo {
+            width: 100%;
+            height: 80px;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .category-filter {
+            cursor: pointer;
+        }
+
+        .category-filter.active {
+            color: #F2DD00;
+            font-weight: bold;
+        }
+
+        .no-results {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .no-results i {
+            font-size: 64px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .no-results p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .clear-search {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #F2DD00;
+            border: 2px solid #000;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .clear-search:hover {
+            background: #e6ce00;
+            transform: translateY(-2px);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .stars {
+            color: #FFB800;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .rating-value {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .reviews-count {
+            color: #666;
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .product-image {
+                height: 150px;
+            }
+
+            .brand-logo {
+                height: 60px;
+            }
+
+            .product-rating {
+                font-size: 11px;
+            }
+
+            .stars {
+                font-size: 12px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-card {
+                padding: 12px;
+            }
+
+            .product-title {
+                font-size: 14px;
+            }
+
+            .product-price {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-main">BUBLDINGS STORE</div>
+                    <div class="logo-sub">A BUILDING SUPPLIES STORE</div>
+                </div>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="search-input" placeholder="Поиск по сайту">
+                    <button class="search-button" id="search-button">Найти</button>
+                </div>
+                <div class="header-actions">
+                    <div class="action-item"><a href="contacts.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;"><i
+                                class="fas fa-phone-alt"></i><span class="action-text">Контакты</span></a></div>
+                    <div class="action-item" style="position: relative;"><a href="wishlist.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;"><i
+                                class="fas fa-heart"></i><span class="action-text">Избранное</span><span
+                                class="wishlist-counter"
+                                style="display: none; position: absolute; top: -5px; right: -5px; background: #ff4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 12px; align-items: center; justify-content: center; font-weight: bold;"></span></a>
+                    </div>
+                    <div class="action-item" style="position: relative;"><a href="cart.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;"><i
+                                class="fas fa-shopping-cart"></i><span class="action-text">Корзина</span><span
+                                class="cart-counter"
+                                style="position: absolute; top: -5px; right: -5px; background: #ff4444; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 12px; display: none; align-items: center; justify-content: center; font-weight: bold;"></span></a>
+                    </div>
+                    <div class="action-item"><a href="profile.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;"><i
+                                class="fas fa-user"></i><span class="action-text" id="user-status-text">Войти</span></a>
+                    </div>
+                    <div class="action-item admin-button"><a href="admin-login.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;"><i
+                                class="fas fa-crown"></i><span class="action-text">Админ</span></a></div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="catalog.html" class="catalog-link"><span class="catalog-icon">三</span>Каталог</a></li>
+                    <li><a href="index.html" id="all-products-link" class="category-filter"
+                            data-category="all">Главная</a></li>
+                    <li><a href="#" class="category-filter" data-category="Электрика">Электрика</a></li>
+                    <li><a href="#" class="category-filter" data-category="Ламинат">Ламинат</a></li>
+                    <li><a href="#" class="category-filter" data-category="Краски">Краски</a></li>
+                    <li><a href="#" class="category-filter" data-category="Инструменты">Инструменты</a></li>
+                    <li><a href="#" class="category-filter" data-category="Сантехника">Сантехника</a></li>
+                    <li><a href="#" class="category-filter" data-category="Строительные материалы">Строительные
+                            материалы</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-section">
+            <div class="products-grid" id="products-grid"></div>
+        </section>
+
+        <section class="brands-section">
+            <h2 class="section-title">Популярные бренды</h2>
+            <div class="brands-grid">
+                <div class="brand-item"><img src="images/greenworks-logo.jpg" alt="GREENWORKS" class="brand-logo"
+                        onerror="this.src='images/default-brand.jpg'"></div>
+                <div class="brand-item"><img src="images/idea-logo.png" alt="IDEA" class="brand-logo"
+                        onerror="this.src='images/default-brand.jpg'"></div>
+                <div class="brand-item"><img src="images/karcher-logo.jpg" alt="KARCHER" class="brand-logo"
+                        onerror="this.src='images/default-brand.jpg'"></div>
+                <div class="brand-item"><img src="images/bestway-logo.png" alt="BESTWAY" class="brand-logo"
+                        onerror="this.src='images/default-brand.jpg'"></div>
+                <div class="brand-item"><img src="images/daewoo-logo.png" alt="DAEWOO" class="brand-logo"
+                        onerror="this.src='images/default-brand.jpg'"></div>
+                <div class="brand-item"><img src="images/egger-logo.jpg" alt="EGGER" class="brand-logo"
+                        onerror="this.src='images/default-brand.jpg'"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="about.html">о нас</a></li>
+                        <li><a href="contacts.html">контакты</a></li>
+                        <li><a href="vacancies.html">вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Покупателям</h3>
+                    <ul>
+                        <li><a href="faq.html">частые вопросы</a></li>
+                        <li><a href="legal.html">юридическая информация</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Наши проекты</h3>
+                    <ul>
+                        <li><a href="bs-gan.html">BS GAN</a></li>
+                        <li><a href="bs-team.html">BS TEAM</a></li>
+                        <li><a href="bs-gin.html">BS GIN</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@bubldings-store.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Строителей, 25</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 BUBLDINGS STORE. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCsZoVihjNlNnekag8KzK1B7_whmF4pkOo",
+            authDomain: "building-store-66294.firebaseapp.com",
+            projectId: "building-store-66294",
+            storageBucket: "building-store-66294.firebasestorage.app",
+            messagingSenderId: "192694380898",
+            appId: "1:192694380898:web:51837f94629555d310e43b",
+            measurementId: "G-ZD5DPH2HES"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        console.log("✅ Firebase подключен!");
+
+        function normalizeText(text) {
+            if (!text) return '';
+            return text.toLowerCase().replace(/ё/g, 'е');
+        }
+
+        // ==================== ОТЗЫВЫ ====================
+        function getProductReviews(productId) {
+            const reviewsKey = `reviews_${productId}`;
+            const reviews = localStorage.getItem(reviewsKey);
+            return reviews ? JSON.parse(reviews) : [];
+        }
+
+        function getAverageRating(reviews) {
+            if (reviews.length === 0) return 0;
+            const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+            return sum / reviews.length;
+        }
+
+        function renderStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let stars = '';
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            return stars;
+        }
+
+        // ==================== ПОЛЬЗОВАТЕЛИ ====================
+        function getCurrentUser() {
+            const user = localStorage.getItem('currentUser');
+            return user ? JSON.parse(user) : null;
+        }
+
+        function updateUserStatus() {
+            const currentUser = getCurrentUser();
+            const userStatusText = document.getElementById('user-status-text');
+            if (userStatusText) {
+                if (currentUser) {
+                    userStatusText.textContent = currentUser.name || 'Профиль';
+                } else {
+                    userStatusText.textContent = 'Войти';
+                }
+            }
+        }
+
+        // ==================== КОРЗИНА ====================
+        function getCartStorageKey() {
+            const currentUser = getCurrentUser();
+            if (currentUser && currentUser.id) {
+                return `cart_${currentUser.id}`;
+            }
+            return 'cart_guest';
+        }
+
+        function getCart() {
+            const key = getCartStorageKey();
+            const cart = localStorage.getItem(key);
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            const key = getCartStorageKey();
+            localStorage.setItem(key, JSON.stringify(cart));
+            updateCartCounter();
+        }
+
+        function updateCartCounter() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const counter = document.querySelector('.cart-counter');
+            if (counter) {
+                counter.textContent = totalItems;
+                counter.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+
+        function updateWishlistCounter() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const totalItems = wishlist.length;
+            const counter = document.querySelector('.wishlist-counter');
+            if (counter) {
+                counter.textContent = totalItems;
+                counter.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // ==================== ОПРЕДЕЛЕНИЕ КАТЕГОРИИ ====================
+        function detectCategory(productName, productCategory) {
+            // Если категория уже указана, используем её
+            if (productCategory && productCategory.trim() !== '') {
+                return productCategory;
+            }
+
+            const name = normalizeText(productName);
+            const categoryRules = [
+                { keywords: ['краска', 'краски', 'эмаль', 'лак', 'грунтовка', 'шпатлевка', 'колер', 'пигмент', 'пропитка', 'олифа'], category: 'Краски' },
+                { keywords: ['инструмент', 'отвертка', 'отвёртка', 'молоток', 'плоскогубцы', 'пассатижи', 'ключ', 'дрель', 'перфоратор', 'шуруповерт', 'шлифмашина', 'пила', 'ножовка', 'рулетка', 'уровень', 'фекальный насос', 'строительный фен'], category: 'Инструменты' },
+                { keywords: ['электрика', 'лампа', 'люстра', 'светильник', 'розетка', 'выключатель', 'провод', 'кабель', 'автомат', 'щиток', 'бра', 'светодиод'], category: 'Электрика' },
+                { keywords: ['плитка', 'кафель', 'керамогранит', 'мозаика', 'керамическая'], category: 'Плитка' },
+                { keywords: ['ламинат', 'паркет', 'доска', 'половая'], category: 'Ламинат' },
+                { keywords: ['сантехника', 'унитаз', 'раковина', 'ванна', 'душ', 'смеситель', 'труба', 'фитинг', 'кран'], category: 'Сантехника' },
+                { keywords: ['строительные материалы', 'кирпич', 'бетон', 'цемент', 'блок', 'пеноблок', 'газоблок', 'песок', 'щебень'], category: 'Строительные материалы' },
+                { keywords: ['окна', 'двери', 'окно', 'дверь', 'профиль', 'межкомнатная', 'входная'], category: 'Окна и двери' },
+                { keywords: ['декор', 'обои', 'зеркало', 'картина', 'ваза', 'свеча', 'фотообои', 'панно'], category: 'Декор' },
+                { keywords: ['отопление', 'радиатор', 'батарея', 'котел', 'тэн', 'конвектор'], category: 'Отопление' }
+            ];
+
+            for (const rule of categoryRules) {
+                for (const keyword of rule.keywords) {
+                    if (name.includes(keyword)) {
+                        return rule.category;
+                    }
+                }
+            }
+            return 'Другое';
+        }
+
+        // ==================== ОТОБРАЖЕНИЕ ТОВАРОВ ====================
+        function handleImageError(img) {
+            img.src = 'images/default-product.jpg';
+        }
+
+        function createProductCard(product, reviewStats) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.productId = product.id;
+
+            const imageContainer = document.createElement('div');
+            imageContainer.className = 'product-image';
+            const img = document.createElement('img');
+            img.src = product.image || 'images/default-product.jpg';
+            img.alt = product.name;
+            img.onerror = function () { handleImageError(this); };
+            img.loading = 'lazy';
+            imageContainer.appendChild(img);
+
+            const title = document.createElement('h3');
+            title.className = 'product-title';
+            title.textContent = product.name;
+
+            const rating = document.createElement('div');
+            rating.className = 'product-rating';
+            const avgRating = reviewStats.averageRating;
+            const reviewsCount = reviewStats.count;
+
+            if (reviewsCount > 0) {
+                rating.innerHTML = `
+                    <span class="stars">${renderStars(avgRating)}</span>
+                    <span class="rating-value">${avgRating.toFixed(1)}</span>
+                    <span class="reviews-count">${getReviewWord(reviewsCount)}</span>
+                `;
+            } else {
+                rating.innerHTML = `
+                    <span class="stars">★★★★★</span>
+                    <span class="reviews-count">Нет отзывов</span>
+                `;
+            }
+
+            const price = document.createElement('div');
+            price.className = 'product-price';
+            price.textContent = `${product.price.toLocaleString()} руб/шт.`;
+
+            const button = document.createElement('button');
+            button.className = 'add-to-cart';
+            button.setAttribute('data-product-id', product.id);
+            button.innerHTML = '<i class="fas fa-shopping-cart"></i> Корзина';
+
+            card.appendChild(imageContainer);
+            card.appendChild(title);
+            card.appendChild(rating);
+            card.appendChild(price);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        function getReviewWord(count) {
+            if (count % 10 === 1 && count % 100 !== 11) return `${count} отзыв`;
+            if (count % 10 >= 2 && count % 10 <= 4 && (count % 100 < 10 || count % 100 >= 20)) return `${count} отзыва`;
+            return `${count} отзывов`;
+        }
+
+        function addToCart(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const button = event.target.closest('.add-to-cart');
+            if (!button) return;
+            const productId = button.dataset.productId;
+            const card = button.closest('.product-card');
+            const name = card.querySelector('.product-title').textContent;
+            const price = parseInt(card.querySelector('.product-price').textContent.replace(/[^0-9]/g, ''));
+            const image = card.querySelector('.product-image img')?.src || 'images/default-product.jpg';
+
+            let cart = getCart();
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: name,
+                    price: price,
+                    quantity: 1,
+                    image: image
+                });
+            }
+            saveCart(cart);
+            showNotification(`✅ ${name} добавлен в корзину!`, '#F2DD00');
+        }
+
+        // ==================== ФИЛЬТРАЦИЯ ====================
+        let allProducts = [];
+        let allReviewsData = {};
+        let currentFilter = 'all';
+        let currentSearchQuery = '';
+
+        function filterProducts() {
+            let filtered = [...allProducts];
+
+            if (currentFilter !== 'all') {
+                const normalizedFilter = normalizeText(currentFilter);
+                filtered = filtered.filter(product => {
+                    const productCategory = normalizeText(product.category);
+                    return productCategory.includes(normalizedFilter);
+                });
+            }
+
+            if (currentSearchQuery) {
+                filtered = filtered.filter(product =>
+                    normalizeText(product.name).includes(currentSearchQuery)
+                );
+            }
+
+            return filtered;
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('products-grid');
+            const filtered = filterProducts();
+
+            if (filtered.length === 0) {
+                let message = '';
+                if (currentSearchQuery) {
+                    message = `По запросу "<strong>${escapeHtml(currentSearchQuery)}</strong>" ничего не найдено`;
+                } else if (currentFilter !== 'all') {
+                    message = `Товары в категории "<strong>${escapeHtml(currentFilter)}</strong>" не найдены`;
+                } else {
+                    message = 'Товары временно отсутствуют';
+                }
+
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>${message}</p>
+                        ${(currentSearchQuery || currentFilter !== 'all') ? '<button class="clear-search" onclick="resetFilters()">Показать все товары</button>' : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = '';
+            filtered.forEach(product => {
+                const reviewStats = allReviewsData[product.id] || { averageRating: 0, count: 0 };
+                const productCard = createProductCard(product, reviewStats);
+                grid.appendChild(productCard);
+            });
+
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.removeEventListener('click', addToCart);
+                btn.addEventListener('click', addToCart);
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', function (e) {
+                    if (!e.target.closest('.add-to-cart')) {
+                        window.location.href = `product.html?id=${this.dataset.productId}`;
+                    }
+                });
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function loadAllReviews() {
+            allReviewsData = {};
+            for (const product of allProducts) {
+                const reviews = getProductReviews(product.id);
+                const avgRating = getAverageRating(reviews);
+                allReviewsData[product.id] = {
+                    averageRating: avgRating,
+                    count: reviews.length,
+                    reviews: reviews
+                };
+            }
+        }
+
+        // Функции фильтрации
+        window.setCategoryFilter = function (category) {
+            currentFilter = category || 'all';
+            currentSearchQuery = '';
+
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+
+            document.querySelectorAll('.category-filter').forEach(link => {
+                const linkCategory = link.getAttribute('data-category');
+                if (linkCategory === category) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            displayProducts();
+
+            // Плавная прокрутка к товарам
+            document.querySelector('.products-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        window.searchProducts = function (query) {
+            currentSearchQuery = normalizeText(query.trim());
+            currentFilter = 'all';
+
+            document.querySelectorAll('.category-filter').forEach(link => {
+                link.classList.remove('active');
+            });
+            const allLink = document.getElementById('all-products-link');
+            if (allLink) allLink.classList.add('active');
+
+            displayProducts();
+        }
+
+        window.resetFilters = function () {
+            currentFilter = 'all';
+            currentSearchQuery = '';
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) searchInput.value = '';
+
+            document.querySelectorAll('.category-filter').forEach(link => {
+                link.classList.remove('active');
+            });
+            const allLink = document.getElementById('all-products-link');
+            if (allLink) allLink.classList.add('active');
+
+            displayProducts();
+        }
+
+        // ==================== ЗАГРУЗКА ТОВАРОВ ====================
+        async function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:50px;">📦 Загрузка товаров...</div>';
+            try {
+                const snapshot = await getDocs(collection(db, "товары"));
+
+                if (snapshot.empty) {
+                    grid.innerHTML = `<div class="no-results"><i class="fas fa-box-open" style="font-size:48px;color:#ccc;"></i><p>Товары временно отсутствуют</p><p style="font-size:14px;color:#999;">Добавьте товары через админ-панель</p></div>`;
+                    return;
+                }
+
+                allProducts = [];
+
+                snapshot.forEach(doc => {
+                    const p = doc.data();
+                    const productName = p.Название || p.name || "Без названия";
+                    const productPrice = p.Цена || p.price || 0;
+                    const productImage = p.imageUrl || 'images/default-product.jpg';
+                    let productCategory = p.Категория || p.category || '';
+
+                    // Определяем категорию на основе названия, если не указана
+                    if (!productCategory || productCategory === 'other' || productCategory === '') {
+                        productCategory = detectCategory(productName, productCategory);
+                    }
+
+                    allProducts.push({
+                        id: doc.id,
+                        name: productName,
+                        price: productPrice,
+                        image: productImage,
+                        category: productCategory
+                    });
+                });
+
+                loadAllReviews();
+
+                console.log(`📋 Всего товаров загружено: ${allProducts.length}`);
+                console.log(`📋 Категории товаров:`, [...new Set(allProducts.map(p => p.category))]);
+                displayProducts();
+
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;color:red;"><i class="fas fa-exclamation-triangle" style="font-size:48px;"></i><p>❌ Ошибка загрузки товаров</p><p style="font-size:14px;">Проверьте подключение к Firebase</p></div>`;
+            }
+        }
+
+        window.refreshReviews = function () {
+            loadAllReviews();
+            displayProducts();
+        };
+
+        // ==================== УВЕДОМЛЕНИЯ ====================
+        function showNotification(msg, color) {
+            const n = document.createElement('div');
+            n.style.cssText = `position:fixed;bottom:20px;right:20px;background:${color};color:#000;padding:15px 20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:1000;font-weight:bold;border:2px solid #000;animation:slideIn 0.3s ease;`;
+            n.textContent = msg;
+            const s = document.createElement('style');
+            s.textContent = `@keyframes slideIn{from{transform:translateX(100%);opacity:0;}to{transform:translateX(0);opacity:1;}}`;
+            document.head.appendChild(s);
+            document.body.appendChild(n);
+            setTimeout(() => { n.remove(); s.remove(); }, 3000);
+        }
+
+        // ==================== НАСТРОЙКА ОБРАБОТЧИКОВ ====================
+        function setupSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+
+            if (searchButton && searchInput) {
+                searchButton.addEventListener('click', () => {
+                    window.searchProducts(searchInput.value);
+                });
+
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        window.searchProducts(searchInput.value);
+                    }
+                });
+            }
+        }
+
+        function setupCategoryFilters() {
+            document.querySelectorAll('.category-filter').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = link.getAttribute('data-category');
+                    if (category === 'all') {
+                        window.setCategoryFilter('all');
+                    } else {
+                        window.setCategoryFilter(category);
+                    }
+                });
+            });
+        }
+
+        function handleSearchFromCatalog() {
+            const savedSearch = sessionStorage.getItem('searchQuery');
+            if (savedSearch) {
+                sessionStorage.removeItem('searchQuery');
+                const searchInput = document.getElementById('search-input');
+                if (searchInput) {
+                    searchInput.value = savedSearch;
+                }
+                setTimeout(() => {
+                    window.searchProducts(savedSearch);
+                }, 500);
+            }
+
+            const savedCategory = sessionStorage.getItem('filterCategory');
+            if (savedCategory) {
+                sessionStorage.removeItem('filterCategory');
+                setTimeout(() => {
+                    window.setCategoryFilter(savedCategory);
+                }, 500);
+            }
+        }
+
+        // Слушаем события обновления
+        window.addEventListener('storage', (e) => {
+            if (e.key && e.key.startsWith('reviews_')) {
+                console.log('🔄 Обнаружено изменение отзывов, обновляем...');
+                loadAllReviews();
+                displayProducts();
+            }
+        });
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadProducts();
+            handleSearchFromCatalog();
+            updateWishlistCounter();
+            updateCartCounter();
+            setupSearch();
+            setupCategoryFilters();
+            updateUserStatus();
+        });
+
+        window.clearSearch = window.resetFilters;
+    </script>
+</body>
+
+</html>

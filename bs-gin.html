@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F2DD00">
+    <title>BS GIN - Инновации в строительстве | BUBLDINGS STORE</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .project-page {
+            padding: 40px 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: #F2DD00;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-section p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #F2DD00;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            color: #F2DD00;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .content-block {
+            background: #fff;
+            border-radius: 24px;
+            padding: 35px;
+            margin-bottom: 30px;
+            border: 2px solid #f0f0f0;
+        }
+
+        .content-block h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .content-block h2 i {
+            color: #F2DD00;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .tech-card {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(242, 221, 0, 0.1);
+        }
+
+        .tech-icon {
+            width: 60px;
+            height: 60px;
+            background: #F2DD00;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .tech-icon i {
+            font-size: 28px;
+            color: #000;
+        }
+
+        .tech-text h4 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .tech-text p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>...</header>
+
+    <main class="container project-page">
+        <div class="hero-section">
+            <h1>BS GIN</h1>
+            <p>Инновационные технологии для современного строительства</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Технологий</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Патентов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">40%</div>
+                <div class="stat-label">Экономии энергии</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Внедрений</div>
+            </div>
+        </div>
+
+        <div class="content-block">
+            <h2><i class="fas fa-microchip"></i> О проекте</h2>
+            <p>BS GIN (Building Smart Innovations) — это исследовательский центр, разрабатывающий инновационные
+                технологии и материалы для строительства. Мы создаем решения будущего, которые делают строительство
+                быстрее, дешевле и экологичнее.</p>
+        </div>
+
+        <div class="content-block">
+            <h2><i class="fas fa-flask"></i> Разработки</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-cubes"></i></div>
+                    <div class="tech-text">
+                        <h4>Умные материалы</h4>
+                        <p>Самовосстанавливающийся бетон</p>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-solar-panel"></i></div>
+                    <div class="tech-text">
+                        <h4>Энергоэффективность</h4>
+                        <p>Технологии пассивного дома</p>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-robot"></i></div>
+                    <div class="tech-text">
+                        <h4>Роботизация</h4>
+                        <p>Автоматизация процессов</p>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-recycle"></i></div>
+                    <div class="tech-text">
+                        <h4>Экоматериалы</h4>
+                        <p>Переработка отходов</p>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-vr-cardboard"></i></div>
+                    <div class="tech-text">
+                        <h4>VR/AR</h4>
+                        <p>Визуализация проектов</p>
+                    </div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="tech-text">
+                        <h4>IoT Мониторинг</h4>
+                        <p>Умное управление зданиями</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-block"
+            style="background: linear-gradient(135deg, #F2DD00, #e6ce00); border-radius: 24px; padding: 40px; text-align: center;">
+            <h3>Хотите внедрить инновации?</h3>
+            <a href="contacts.html" class="cta-btn"
+                style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 30px; background: #000; border-radius: 50px; text-decoration: none; color: #fff; font-weight: 600;">Узнать
+                подробнее →</a>
+        </div>
+    </main>
+
+    <footer>...</footer>
+    <script>// стандартные скрипты</script>
+</body>
+
+</html>

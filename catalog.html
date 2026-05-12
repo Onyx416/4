@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F2DD00">
+    <title>Каталог - BUBLDINGS STORE</title>
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .catalog-page {
+            padding: 40px 0;
+        }
+
+        .catalog-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .catalog-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .catalog-subtitle {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .catalog-layout {
+            display: flex;
+            gap: 40px;
+        }
+
+        .categories-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 15px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            border: 2px solid #f0f0f0;
+        }
+
+        .categories-sidebar h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #000;
+            border-bottom: 2px solid #F2DD00;
+            padding-bottom: 10px;
+        }
+
+        .categories-list {
+            list-style: none;
+        }
+
+        .categories-list li {
+            margin-bottom: 12px;
+        }
+
+        .categories-list a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: block;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .categories-list a:hover {
+            color: #F2DD00;
+            background-color: rgba(242, 221, 0, 0.1);
+        }
+
+        .categories-list a.active {
+            color: #000;
+            background-color: #F2DD00;
+        }
+
+        .catalog-content {
+            flex: 1;
+        }
+
+        .category-section {
+            margin-bottom: 50px;
+            scroll-margin-top: 80px;
+        }
+
+        .category-section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #F2DD00;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .category-section h2:hover {
+            color: #F2DD00;
+        }
+
+        .subcategory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .subcategory-item {
+            background-color: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .subcategory-item:hover {
+            transform: translateY(-5px);
+            border-color: #F2DD00;
+            box-shadow: 0 5px 20px rgba(242, 221, 0, 0.15);
+        }
+
+        .subcategory-item h3 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .subcategory-item:hover h3 {
+            color: #F2DD00;
+        }
+
+        .subcategory-list {
+            list-style: none;
+        }
+
+        .subcategory-list li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+        }
+
+        .subcategory-list a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: block;
+            cursor: pointer;
+        }
+
+        .subcategory-list a:before {
+            content: "•";
+            color: #F2DD00;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .subcategory-list a:hover {
+            color: #F2DD00;
+            transform: translateX(5px);
+        }
+
+        .back-to-home {
+            display: inline-block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .back-to-home:hover {
+            color: #F2DD00;
+        }
+
+        .search-instruction {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #f8f8f8;
+            border-radius: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .search-instruction i {
+            color: #F2DD00;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 992px) {
+            .catalog-layout {
+                flex-direction: column;
+            }
+
+            .categories-sidebar {
+                width: 100%;
+                position: static;
+            }
+
+            .subcategory-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .catalog-title {
+                font-size: 28px;
+            }
+
+            .category-section h2 {
+                font-size: 24px;
+            }
+
+            .subcategory-item {
+                padding: 15px;
+            }
+
+            .subcategory-item h3 {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .catalog-page {
+                padding: 20px 0;
+            }
+
+            .catalog-title {
+                font-size: 24px;
+            }
+
+            .catalog-subtitle {
+                font-size: 14px;
+            }
+
+            .categories-sidebar {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-main">BUBLDINGS STORE</div>
+                    <div class="logo-sub">A BUILDING SUPPLIES STORE</div>
+                </div>
+                <div class="search-container">
+                    <input type="text" class="search-input" id="search-input" placeholder="Поиск по сайту">
+                    <button class="search-button" id="search-button">Найти</button>
+                </div>
+                <div class="header-actions">
+                    <div class="action-item">
+                        <a href="contacts.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                            <i class="fas fa-phone-alt"></i>
+                            <span class="action-text">Контакты</span>
+                        </a>
+                    </div>
+                    <div class="action-item" style="position: relative;">
+                        <a href="wishlist.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                            <i class="fas fa-heart"></i>
+                            <span class="action-text">Избранное</span>
+                            <span class="wishlist-counter" style="display: none;"></span>
+                        </a>
+                    </div>
+                    <div class="action-item" style="position: relative;">
+                        <a href="cart.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="action-text">Корзина</span>
+                            <span class="cart-counter" style="display: none;"></span>
+                        </a>
+                    </div>
+                    <div class="action-item">
+                        <a href="auth.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                            <i class="fas fa-user"></i>
+                            <span class="action-text" id="user-status-text">Войти</span>
+                        </a>
+                    </div>
+                    <div class="action-item admin-button">
+                        <a href="admin-login.html"
+                            style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                            <i class="fas fa-crown"></i>
+                            <span class="action-text">Админ</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="catalog.html" class="catalog-link"><span class="catalog-icon">三</span>Каталог</a></li>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="#" data-category="Электрика">Электрика</a></li>
+                    <li><a href="#" data-category="Ламинат">Ламинат</a></li>
+                    <li><a href="#" data-category="Краски">Краски</a></li>
+                    <li><a href="#" data-category="Инструменты">Инструменты</a></li>
+                    <li><a href="#" data-category="Сантехника">Сантехника</a></li>
+                    <li><a href="#" data-category="Строительные материалы">Строительные материалы</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container catalog-page">
+        <div class="catalog-header">
+            <h1 class="catalog-title">Каталог</h1>
+            <p class="catalog-subtitle">Все товары для строительства и ремонта</p>
+        </div>
+
+        <div class="catalog-layout">
+            <aside class="categories-sidebar">
+                <h3>Все категории</h3>
+                <ul class="categories-list">
+                    <li><a data-category="Декор">🎨 Декор</a></li>
+                    <li><a data-category="Инструменты">🔧 Инструменты</a></li>
+                    <li><a data-category="Электрика">⚡ Электрика</a></li>
+                    <li><a data-category="Плитка">📐 Плитка</a></li>
+                    <li><a data-category="Краски">🎨 Краски</a></li>
+                    <li><a data-category="Окна и двери">🚪 Окна и двери</a></li>
+                    <li><a data-category="Сантехника">🚽 Сантехника</a></li>
+                    <li><a data-category="Сад и досуг">🌿 Сад и досуг</a></li>
+                    <li><a data-category="Строительные материалы">🏗️ Строительные материалы</a></li>
+                    <li><a data-category="Отопление">🔥 Отопление для дома</a></li>
+                    <li><a data-category="Фурнитура">🔩 Фурнитура и принадлежности</a></li>
+                    <li><a href="contacts.html">📞 Контакты</a></li>
+                </ul>
+            </aside>
+
+            <div class="catalog-content">
+                <!-- Декор -->
+                <section id="decor" class="category-section" data-category="Декор">
+                    <h2>Декор</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Обои" data-category="Декор">
+                            <h3>Обои</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Декоративные обои" data-category="Декор">Декоративные обои</a></li>
+                                <li><a data-search="Обои под покраску" data-category="Декор">Обои под покраску</a></li>
+                                <li><a data-search="Фотообои" data-category="Декор">Фотообои</a></li>
+                                <li><a data-search="Стеклообои" data-category="Декор">Стеклообои</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Декор для стен" data-category="Декор">
+                            <h3>Декор для стен</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Зеркала" data-category="Декор">Зеркала</a></li>
+                                <li><a data-search="Часы" data-category="Декор">Часы</a></li>
+                                <li><a data-search="Рамки для фото" data-category="Декор">Рамки для фото</a></li>
+                                <li><a data-search="Картины" data-category="Декор">Картины</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Декор интерьера" data-category="Декор">
+                            <h3>Декор интерьера</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Ароматические свечи" data-category="Декор">Ароматические свечи</a>
+                                </li>
+                                <li><a data-search="Вазы" data-category="Декор">Вазы</a></li>
+                                <li><a data-search="Свечи" data-category="Декор">Свечи</a></li>
+                                <li><a data-search="Искусственные цветы" data-category="Декор">Искусственные цветы</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Декоративная мебель" data-category="Декор">
+                            <h3>Декоративная мебель</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Кофейные столики" data-category="Декор">Кофейные столики</a></li>
+                                <li><a data-search="Мебель для отдыха" data-category="Декор">Мебель для отдыха</a></li>
+                                <li><a data-search="Декоративные стулья" data-category="Декор">Декоративные стулья</a>
+                                </li>
+                                <li><a data-search="Декоративные шкафы" data-category="Декор">Декоративные шкафы</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Декор для кухни" data-category="Декор">
+                            <h3>Декор для кухни</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Обои для кухни" data-category="Декор">Обои для кухни</a></li>
+                                <li><a data-search="Сидушки на стулья" data-category="Декор">Сидушки на стулья</a></li>
+                                <li><a data-search="Скатерти" data-category="Декор">Скатерти</a></li>
+                                <li><a data-search="Салфетки для стола" data-category="Декор">Салфетки для стола</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Декор для спальни" data-category="Декор">
+                            <h3>Декор для спальни</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Покрывала" data-category="Декор">Покрывала</a></li>
+                                <li><a data-search="Коврики под кровать" data-category="Декор">Коврики под кровать</a>
+                                </li>
+                                <li><a data-search="Зеркала для спальни" data-category="Декор">Зеркала для спальни</a>
+                                </li>
+                                <li><a data-search="Декоративные корзины" data-category="Декор">Декоративные корзины</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Инструменты -->
+                <section id="tools" class="category-section" data-category="Инструменты">
+                    <h2>Инструменты</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Электроинструменты" data-category="Инструменты">
+                            <h3>Электроинструменты</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Дрели" data-category="Инструменты">Дрели и шуруповерты</a></li>
+                                <li><a data-search="Перфораторы" data-category="Инструменты">Перфораторы</a></li>
+                                <li><a data-search="Шлифовальные машины" data-category="Инструменты">Шлифовальные
+                                        машины</a></li>
+                                <li><a data-search="Пилы" data-category="Инструменты">Пилы</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Ручные инструменты" data-category="Инструменты">
+                            <h3>Ручные инструменты</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Молотки" data-category="Инструменты">Молотки</a></li>
+                                <li><a data-search="Отвертки" data-category="Инструменты">Отвертки</a></li>
+                                <li><a data-search="Плоскогубцы" data-category="Инструменты">Плоскогубцы</a></li>
+                                <li><a data-search="Ключи" data-category="Инструменты">Ключи</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Электрика -->
+                <section id="electrical" class="category-section" data-category="Электрика">
+                    <h2>Электрика</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Освещение" data-category="Электрика">
+                            <h3>Освещение</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Люстры" data-category="Электрика">Люстры</a></li>
+                                <li><a data-search="Светильники" data-category="Электрика">Светильники</a></li>
+                                <li><a data-search="Лампы" data-category="Электрика">Лампы</a></li>
+                                <li><a data-search="Бра" data-category="Электрика">Бра</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Электроустановочные изделия"
+                            data-category="Электрика">
+                            <h3>Электроустановочные изделия</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Розетки" data-category="Электрика">Розетки</a></li>
+                                <li><a data-search="Выключатели" data-category="Электрика">Выключатели</a></li>
+                                <li><a data-search="Автоматы защиты" data-category="Электрика">Автоматы защиты</a></li>
+                                <li><a data-search="Щитки" data-category="Электрика">Щитки</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Плитка -->
+                <section id="tiles" class="category-section" data-category="Плитка">
+                    <h2>Плитка</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Керамическая плитка" data-category="Плитка">
+                            <h3>Керамическая плитка</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Плитка для ванной" data-category="Плитка">Для ванной</a></li>
+                                <li><a data-search="Плитка для кухни" data-category="Плитка">Для кухни</a></li>
+                                <li><a data-search="Плитка для пола" data-category="Плитка">Для пола</a></li>
+                                <li><a data-search="Мозаика" data-category="Плитка">Мозаика</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Керамогранит" data-category="Плитка">
+                            <h3>Керамогранит</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Керамогранит матовый" data-category="Плитка">Матовый</a></li>
+                                <li><a data-search="Керамогранит полированный" data-category="Плитка">Полированный</a>
+                                </li>
+                                <li><a data-search="Керамогранит лаппатированный"
+                                        data-category="Плитка">Лаппатированный</a></li>
+                                <li><a data-search="Керамогранит под дерево" data-category="Плитка">Под дерево</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Краски -->
+                <section id="paint" class="category-section" data-category="Краски">
+                    <h2>Краски</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Интерьерные краски" data-category="Краски">
+                            <h3>Интерьерные краски</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Краска для стен" data-category="Краски">Для стен</a></li>
+                                <li><a data-search="Краска для потолка" data-category="Краски">Для потолка</a></li>
+                                <li><a data-search="Краска для дерева" data-category="Краски">Для дерева</a></li>
+                                <li><a data-search="Краска для бетона" data-category="Краски">Для бетона</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Фасадные краски" data-category="Краски">
+                            <h3>Фасадные краски</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Акриловая краска" data-category="Краски">Акриловые</a></li>
+                                <li><a data-search="Силиконовая краска" data-category="Краски">Силиконовые</a></li>
+                                <li><a data-search="Силикатная краска" data-category="Краски">Силикатные</a></li>
+                                <li><a data-search="Алкидная краска" data-category="Краски">Алкидные</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Окна и двери -->
+                <section id="windows" class="category-section" data-category="Окна и двери">
+                    <h2>Окна и двери</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Входные двери" data-category="Окна и двери">
+                            <h3>Входные двери</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Стальные двери" data-category="Окна и двери">Стальные двери</a></li>
+                                <li><a data-search="Двери с зеркалом" data-category="Окна и двери">Двери с зеркалом</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Межкомнатные двери"
+                            data-category="Окна и двери">
+                            <h3>Межкомнатные двери</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Двери из массива" data-category="Окна и двери">Двери из массива</a>
+                                </li>
+                                <li><a data-search="Ламинатные двери" data-category="Окна и двери">Ламинатные двери</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Сантехника -->
+                <section id="plumbing" class="category-section" data-category="Сантехника">
+                    <h2>Сантехника</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Ванны" data-category="Сантехника">
+                            <h3>Ванны</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Акриловые ванны" data-category="Сантехника">Акриловые ванны</a></li>
+                                <li><a data-search="Чугунные ванны" data-category="Сантехника">Чугунные ванны</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Душевые кабины" data-category="Сантехника">
+                            <h3>Душевые кабины</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Душевые уголки" data-category="Сантехника">Душевые уголки</a></li>
+                                <li><a data-search="Гидробоксы" data-category="Сантехника">Гидробоксы</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Строительные материалы -->
+                <section id="materials" class="category-section" data-category="Строительные материалы">
+                    <h2>Строительные материалы</h2>
+                    <div class="subcategory-grid">
+                        <div class="subcategory-item" data-subcategory="Кирпич" data-category="Строительные материалы">
+                            <h3>Кирпич</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Кирпич керамический"
+                                        data-category="Строительные материалы">Керамический</a></li>
+                                <li><a data-search="Кирпич силикатный"
+                                        data-category="Строительные материалы">Силикатный</a></li>
+                            </ul>
+                        </div>
+                        <div class="subcategory-item" data-subcategory="Бетон" data-category="Строительные материалы">
+                            <h3>Бетон</h3>
+                            <ul class="subcategory-list">
+                                <li><a data-search="Товарный бетон" data-category="Строительные материалы">Товарный
+                                        бетон</a></li>
+                                <li><a data-search="Цемент" data-category="Строительные материалы">Цемент</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="search-instruction">
+            <i class="fas fa-info-circle"></i>
+            При клике на любую категорию или товар вы будете перенаправлены на главную страницу с результатами поиска
+        </div>
+
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left"></i>
+            Вернуться на главную
+        </a>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="about.html">о нас</a></li>
+                        <li><a href="contacts.html">контакты</a></li>
+                        <li><a href="vacancies.html">вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Покупателям</h3>
+                    <ul>
+                        <li><a href="faq.html">частые вопросы</a></li>
+                        <li><a href="legal.html">юридическая информация</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Наши проекты</h3>
+                    <ul>
+                        <li><a href="bs-gan.html">BS GAN</a></li>
+                        <li><a href="bs-team.html">BS TEAM</a></li>
+                        <li><a href="bs-gin.html">BS GIN</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@bubldings-store.ru</li>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Строителей, 25</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 BUBLDINGS STORE. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для получения текущего пользователя
+        function getCurrentUser() {
+            const user = localStorage.getItem('currentUser');
+            return user ? JSON.parse(user) : null;
+        }
+
+        // Функция для обновления счетчика корзины
+        function updateCartCounter() {
+            const currentUser = getCurrentUser();
+            let cartKey = 'cart_guest';
+            if (currentUser && currentUser.id) cartKey = `cart_${currentUser.id}`;
+            const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const counter = document.querySelector('.cart-counter');
+            if (counter) {
+                counter.textContent = totalItems;
+                counter.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // Функция для обновления счетчика избранного
+        function updateWishlistCounter() {
+            const currentUser = getCurrentUser();
+            let wishlistKey = 'wishlist_guest';
+            if (currentUser && currentUser.id) wishlistKey = `wishlist_${currentUser.id}`;
+            const wishlist = JSON.parse(localStorage.getItem(wishlistKey)) || [];
+            const totalItems = wishlist.length;
+            const counter = document.querySelector('.wishlist-counter');
+            if (counter) {
+                counter.textContent = totalItems;
+                counter.style.display = totalItems > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // Обновление статуса пользователя
+        function updateUserStatus() {
+            const currentUser = getCurrentUser();
+            const userStatusText = document.getElementById('user-status-text');
+            if (userStatusText) {
+                if (currentUser) {
+                    userStatusText.textContent = currentUser.name || 'Профиль';
+                } else {
+                    userStatusText.textContent = 'Войти';
+                }
+            }
+        }
+
+        // Функция для перехода на главную с поиском
+        function searchOnMainPage(query, category = null, subcategory = null) {
+            if (query) {
+                sessionStorage.setItem('searchQuery', query);
+            }
+            if (category) {
+                sessionStorage.setItem('filterCategory', category);
+            }
+            if (subcategory) {
+                sessionStorage.setItem('filterSubcategory', subcategory);
+            }
+            window.location.href = 'index.html';
+        }
+
+        // Настройка всех кликабельных элементов
+        function setupClickHandlers() {
+            // Обработка кликов по заголовкам категорий (h2)
+            document.querySelectorAll('.category-section h2').forEach(element => {
+                element.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const section = element.closest('.category-section');
+                    const category = section ? section.getAttribute('data-category') : element.textContent.trim();
+                    if (category) {
+                        searchOnMainPage(null, category);
+                    }
+                });
+            });
+
+            // Обработка кликов по заголовкам подкатегорий (h3)
+            document.querySelectorAll('.subcategory-item h3').forEach(element => {
+                element.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const subcategoryItem = element.closest('.subcategory-item');
+                    const subcategory = subcategoryItem ? subcategoryItem.getAttribute('data-subcategory') : element.textContent.trim();
+                    const category = subcategoryItem ? subcategoryItem.getAttribute('data-category') : null;
+
+                    if (subcategory) {
+                        searchOnMainPage(subcategory, category, subcategory);
+                    } else if (category) {
+                        searchOnMainPage(null, category);
+                    }
+                });
+            });
+
+            // Обработка кликов по ссылкам подкатегорий (конкретные товары)
+            document.querySelectorAll('.subcategory-list a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const searchTerm = link.getAttribute('data-search') || link.textContent;
+                    const category = link.getAttribute('data-category');
+                    if (searchTerm && searchTerm !== '#') {
+                        if (category) {
+                            sessionStorage.setItem('filterCategory', category);
+                        }
+                        searchOnMainPage(searchTerm);
+                    }
+                });
+            });
+
+            // Обработка кликов по карточкам подкатегорий (весь блок)
+            document.querySelectorAll('.subcategory-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (!e.target.closest('a') && !e.target.closest('h3')) {
+                        const subcategory = item.getAttribute('data-subcategory');
+                        const category = item.getAttribute('data-category');
+
+                        if (subcategory) {
+                            searchOnMainPage(subcategory, category, subcategory);
+                        } else {
+                            const h3 = item.querySelector('h3');
+                            if (h3) {
+                                searchOnMainPage(h3.textContent, category);
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Обработка кликов по ссылкам в боковом меню категорий
+            document.querySelectorAll('.categories-list a[data-category]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = link.getAttribute('data-category');
+                    if (category) {
+                        document.querySelectorAll('.categories-list a').forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                        searchOnMainPage(null, category);
+                    }
+                });
+            });
+
+            // Обработка ссылки "Контакты" в боковом меню
+            document.querySelectorAll('.categories-list a[href="contacts.html"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    return true;
+                });
+            });
+        }
+
+        // Настройка поиска в хедере
+        function setupHeaderSearch() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+
+            if (searchButton && searchInput) {
+                searchButton.addEventListener('click', () => {
+                    const query = searchInput.value.trim();
+                    if (query) {
+                        searchOnMainPage(query);
+                    }
+                });
+
+                searchInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        const query = searchInput.value.trim();
+                        if (query) {
+                            searchOnMainPage(query);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Обработка категорий в навигационном меню
+        function setupNavCategoryFilters() {
+            document.querySelectorAll('.nav-menu a[data-category]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = link.getAttribute('data-category');
+                    if (category) {
+                        searchOnMainPage(null, category);
+                    }
+                });
+            });
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCounter();
+            updateWishlistCounter();
+            updateUserStatus();
+            setupClickHandlers();
+            setupHeaderSearch();
+            setupNavCategoryFilters();
+        });
+    </script>
+</body>
+
+</html>
